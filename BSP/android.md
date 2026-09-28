@@ -345,3 +345,48 @@ write /dev/kmsg "hello world"
 mount -t debugfs none /sys/kernel/debug
 /d == /sys/kernel/debug
 ```
+
+## 16、挂载debugfs
+`mount` 语法格式：`mount <fstype> <device> <mountpoint> [flags]`
+```
+mount debugfs /sys/kernel/debug /sys/kernel/debug mode=755
+       ↑        ↑               ↑             ↑
+     fstype   device       mountpoint      挂载选项
+     
+mount -t debugfs none /sys/kernel/debug
+```
+注意：原生 `mount -t debugfs` 不支持 mode 参数！mode 是 tmpfs 的挂载选项。debugfs 的文件权限由内核代码控制，这里写 `mode=755` 对 debugfs 无效，属于常见写法误区。
+
+## 17、exec_background在安卓9和11都支持
+解析阶段 和 Action 执行阶段是分开的，所以会打印hejian 5，另外不支持换行符额。
+```
+on property:sys.flash_app_wrtn.enable=1
+    exec -- /system/bin/sh -c "remount; chmod 0755 /system/bin/flash_app_wrtn.sh"
+    write /dev/kmsg "hejian 2\n"
+    exec_background -- /system/bin/sh -c "/system/bin/flash_app_wrtn.sh"
+    write /dev/kmsg "hejian 4\n"
+    kkk
+    write /dev/kmsg "hejian 5\n"
+```
+
+都不支持，但是RK上面支持：
+```
+exec -- /system/bin/sh -c "/system/bin/flash_app_wrtn.sh &"
+```
+
+服务确实不会阻塞：
+```
+# 定义一次性后台服务，不会自启，触发时手动start
+service flash_app_wrtn /system/bin/sh /system/bin/flash_app_wrtn.sh
+    oneshot
+    disabled
+    user root
+    group root
+
+on property:sys.flash_app_wrtn.enable=1
+    exec -- /system/bin/sh -c "remount; chmod 0755 /system/bin/flash_app_wrtn.sh"
+    write /dev/kmsg "hejian 2\n"
+    start flash_app_wrtn
+    write /dev/kmsg "hejian 4\n"
+    write /dev/kmsg "hejian 5\n"
+```
