@@ -8,12 +8,21 @@ chattr +i file，可以防止系统中某个(关键)文件被修改。
 chmod 444 file, 设置为只读文件
 
 但是chmod的文件可以通过vim命令，然后使用q!强制修改。但是chattr的文件强制修改保存后实际上文件内容不改变。
+- **chmod**：传统 rwx 权限，只是权限位，root 可以绕过
+- **chattr +i**：文件系统扩展属性，内核层面拦截写入，**root 也写不动、删不掉**
 
 ## 2、文件只读属性
+`i = immutable` 不可变（强只读锁，**root 也不能删、改、rename**）
+
+```
 chattr -i /etc/resolv.conf
 加锁：chattr +i /etc/passwd 文件不能删除，不能更改，不能移动
 查看加锁： lsattr /etc/passwd 文件加了一个参数 i 表示锁定
 解锁：chattr -i /etc/passwd 表示解除
+归目录（目录 + 里面所有文件）：chattr +i -R /xxx/path
+                            chattr -i -R /xxx/path
+a 属性（append-only，只追加，不能覆盖 / 删除）：chattr +a test.txt   # 只能 >> 追加，不能覆盖、rm
+```
 
 小结：
 1.设置有 i 属性的文件，即便是 root 用户，也无法删除和修改数据

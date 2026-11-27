@@ -9,8 +9,21 @@
 - led驱动
 - uboot
 - 系统属性监听机制
-- rc文件
+- rc脚本文件编写
 - 系统属性设置位置探索
+- 电池（驱动、节点、续航、健康度）
+- pd
+- usb
+- 电量计
+- mcu
+- 内核驱动迁移到uboot
+- shell脚本编写
+- 屏幕适配
+- flash
+- ddr压力测试
+- 蓝牙
+- wifi
+- 按键
 
 ## 2、疑难杂症
 - 多链接多副本导致全局静态指针变量出现多个地址（D:\Github\Storage\c++\point_address_change\ndk）
