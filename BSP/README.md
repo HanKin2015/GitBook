@@ -54,3 +54,23 @@ ro.media.               u:object_r:media_prop:s0
 SoC（System on Chip）
 
 efuse 电子熔丝
+
+## 6、24MHz 晶振（24MHz Crystal Oscillator，常简称 24M 晶振）
+一句话：**振荡频率固定为 24MHz 的石英晶体谐振器，给芯片提供精准的时钟基准信号**。
+
+> MHz = 兆赫兹，24MHz = 每秒振荡 2400 万次。
+
+MCU、SOC、USB PHY、蓝牙、WiFi、串口、内核 PLL 都需要一个稳定的时钟源，晶振就是 “心跳”：
+芯片内部 PLL（锁相环）基于这个基准倍频，生成内部各种工作时钟。
+
+1. **无源晶振（Crystal，XTAL）**
+只一个石英片，**需要芯片内部自带振荡电路配合**，只有 2 引脚，最常见。
+原理图标注：`XTAL 24MHz`，接芯片 XTAL_IN / XTAL_OUT，旁边配负载电容。
+2. **有源晶振（Oscillator，OSC）**
+内部自带振荡电路，4 脚，供电就直接输出 24MHz 方波，稳定性更好、价格贵，直接给时钟输入脚（CLK_IN）。
+
+- 8M：老 51 单片机经典
+- 12M：早期 USB、51
+- **24M**：USB、很多 SOC/MCU（PY32、GD32、Amlogic 部分子系统）
+- 26M：WiFi / 蓝牙超级常用
+- 32.768K：RTC 实时时钟（慢时钟）

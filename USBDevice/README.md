@@ -2,12 +2,13 @@
 
 在U盘、移动硬盘、USB HUB和各种USB读卡器的主控芯片板上，都存有设备的出品商（vender）、制造商（producter）、版本号（version）和序列号（SN）信息，前两者一般是英文单词记录的商标品牌名称，如TOSHIBA、SANSUNG等，版本号为简单的十进制数字，如0.15、1.2等，而序列号是一长串十进制或十六进制的编码，通常情况下vender+SN就可以唯一标识一个USB设备了。
 
-## 1、USB官网
-https://www.usb.org/documents
-https://www.intel.cn/content/www/cn/zh/products/docs/io/universal-serial-bus/ehci-v1-1-addendum.html?wapkw=ehci
-https://www.intel.com/content/dam/www/public/us/en/documents/technical-specifications/ehci-specification-for-usb.pdf
-居然是intel的资料。
-peripheral：外围设备
+## 1、硬件id
+linux中文件：http://www.linux-usb.org/usb.ids
+The USB ID Repository：https://usb-ids.gowdy.us/read/UD/
+系统本地文件 `/usr/share/misc/usb.ids`
+https://devicehunt.com/
+https://www.the‑sz.com/products/usbid/
+http://www.linux‑usb.org/usb‑ids.html
 
 ## 2、USB协议
 USB基础知识概论: https://www.crifan.com/files/doc/docbook/usb_basic/release/webhelp/index.html
@@ -16,6 +17,12 @@ USB3.0官方协议：https://www.usb.org/sites/default/files/usb_32_202206.zip
 USB4.0官方协议：https://www.usb.org/sites/default/files/USB4%20Specification%20October%202022_0.zip
 
 分类（CATEGORY）搜索规范（SPECIFICATION）
+
+USB官网：https://www.usb.org/documents
+https://www.intel.cn/content/www/cn/zh/products/docs/io/universal-serial-bus/ehci-v1-1-addendum.html?wapkw=ehci
+https://www.intel.com/content/dam/www/public/us/en/documents/technical-specifications/ehci-specification-for-usb.pdf
+居然是intel的资料。
+peripheral：外围设备
 
 ## 3、libusb源代码
 https://github.com/libusb/libusb
